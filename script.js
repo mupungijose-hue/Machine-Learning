@@ -1,3 +1,4 @@
+console.log("JS is running");
 const MODEL_URL = "Model/";
 
 let model;
