@@ -1,46 +1,39 @@
 const MODEL_URL = "Model/";
 
-let model, maxPredictions;
+let model;
 
-// Load the model
+// Load model
 async function init() {
     model = await tmImage.load(MODEL_URL + "model.json", MODEL_URL + "metadata.json");
-    maxPredictions = model.getTotalClasses();
-    console.log("Model loaded successfully");
+    console.log("Model loaded");
 }
 
 init();
 
-// Handle image upload
+// Handle upload
 document.getElementById("imageUpload").addEventListener("change", async function (event) {
     const file = event.target.files[0];
-
     if (!file) return;
 
-    // Create image element
     const img = document.createElement("img");
     img.src = window.URL.createObjectURL(file);
     img.width = 200;
 
-    // Show preview (optional but good)
+    // Show image
     document.body.appendChild(img);
 
-   img.onload = async () => {
-    console.log("Image loaded");
+    img.onload = async () => {
+        if (!model) {
+            document.getElementById("result").innerHTML = "Model not loaded yet...";
+            return;
+        }
 
-    if (!model) {
-        console.error("Model not loaded yet!");
-        return;
-    }
+        const predictions = await model.predict(img);
 
-    const predictions = await model.predict(img);
-    console.log(predictions);
+        let resultText = "<h3>Results:</h3>";
 
-        // Display results
-        let resultText = "<h3>Prediction Results:</h3>";
-
-        predictions.forEach(pred => {
-            resultText += `${pred.className}: ${(pred.probability * 100).toFixed(2)}% <br>`;
+        predictions.forEach(p => {
+            resultText += `${p.className}: ${(p.probability * 100).toFixed(2)}% <br>`;
         });
 
         document.getElementById("result").innerHTML = resultText;
