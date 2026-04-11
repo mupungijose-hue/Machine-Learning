@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
-<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image"></script>
-<script src="script.js"></script>
-  <title>Image Classifier</title>
+  <title>Image Classification</title>
 </head>
 <body>
-  <h1>Image Classification</h1>
-  <input type="file" id="imageUpload" />
-  <p id="result"></p>
 
+  <h1>Image Classification</h1>
+
+  <input type="file" id="imageUpload" />
+  <div id="result"></div>
+
+  <!-- Libraries FIRST -->
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image"></script>
+
+  <!-- Your script LAST -->
   <script src="script.js"></script>
+
 </body>
 </html>
