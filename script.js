@@ -25,9 +25,16 @@ document.getElementById("imageUpload").addEventListener("change", async function
     // Show preview (optional but good)
     document.body.appendChild(img);
 
-    img.onload = async () => {
-        // Get predictions
-        const predictions = await model.predict(img);
+   img.onload = async () => {
+    console.log("Image loaded");
+
+    if (!model) {
+        console.error("Model not loaded yet!");
+        return;
+    }
+
+    const predictions = await model.predict(img);
+    console.log(predictions);
 
         // Display results
         let resultText = "<h3>Prediction Results:</h3>";
